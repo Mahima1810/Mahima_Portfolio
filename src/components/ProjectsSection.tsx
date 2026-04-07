@@ -29,7 +29,7 @@ const ProjectsSection = () => {
             <span className="text-gradient">Projects</span>
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Explore my work across ML, software engineering, data science, and IoT.
+            Explore my work across ML, software engineering, data science, and more.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ const ProjectsSection = () => {
 
         {/* Categories */}
         {view.level === "categories" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {categories.map((cat, i) => {
               const data = projectData[cat];
               const subCount = Object.keys(data.subcategories).length;
@@ -83,12 +83,9 @@ const ProjectsSection = () => {
                 <button
                   key={cat}
                   onClick={() => setView({ level: "subcategories", category: cat })}
-                  className="group glass rounded-xl p-8 text-left hover:glow-border-hover transition-all duration-500 cursor-pointer opacity-0 animate-fade-in"
+                  className="group glass rounded-xl p-8 text-left hover:border-primary/30 hover:shadow-[0_0_30px_hsl(var(--primary)/0.08)] hover:-translate-y-1 transition-all duration-500 cursor-pointer opacity-0 animate-fade-in"
                   style={{ animationDelay: `${i * 100}ms`, animationFillMode: "forwards" }}
                 >
-                  <div className={`w-14 h-14 rounded-lg bg-gradient-to-br ${data.color} flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform duration-300`}>
-                    {data.icon}
-                  </div>
                   <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {cat}
                   </h3>
@@ -110,7 +107,7 @@ const ProjectsSection = () => {
                 <button
                   key={sub}
                   onClick={() => setView({ level: "projects", category: view.category, subcategory: sub })}
-                  className="group glass rounded-xl p-8 text-left hover:glow-border-hover transition-all duration-500 cursor-pointer opacity-0 animate-fade-in"
+                  className="group glass rounded-xl p-8 text-left hover:border-primary/30 hover:shadow-[0_0_30px_hsl(var(--primary)/0.08)] hover:-translate-y-1 transition-all duration-500 cursor-pointer opacity-0 animate-fade-in"
                   style={{ animationDelay: `${i * 100}ms`, animationFillMode: "forwards" }}
                 >
                   <h3 className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
@@ -129,19 +126,19 @@ const ProjectsSection = () => {
             {projectData[view.category].subcategories[view.subcategory].map((proj: Project, i: number) => (
               <div
                 key={proj.title}
-                className="glass rounded-xl p-8 flex flex-col hover:glow-border-hover transition-all duration-500 opacity-0 animate-fade-in"
+                className="glass rounded-xl p-8 flex flex-col hover:border-primary/30 hover:shadow-[0_0_30px_hsl(var(--primary)/0.08)] hover:-translate-y-1 transition-all duration-500 opacity-0 animate-fade-in"
                 style={{ animationDelay: `${i * 100}ms`, animationFillMode: "forwards" }}
               >
                 <h3 className="font-display text-lg font-semibold text-foreground mb-3">{proj.title}</h3>
-                <p className="text-sm text-muted-foreground mb-6 flex-1">{proj.description}</p>
+                <p className="text-sm text-muted-foreground mb-6 flex-1 leading-relaxed">{proj.description}</p>
                 <a
                   href={proj.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all duration-300 group"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all duration-300 group/link"
                 >
                   Open Project
-                  <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ExternalLink className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                 </a>
               </div>
             ))}
