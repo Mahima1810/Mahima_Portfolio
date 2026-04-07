@@ -1,0 +1,52 @@
+INTEGRATION SUMMARY — mahima-s-interactive-lab + ML_Models (House Price Predictor)
+
+Goal
+- Show the “House Price Predictor” Flask ML web app inside your portfolio as an external project link.
+- Keep the ML app independent so it can be deployed and opened directly in the browser (portfolio opens it in a new tab).
+
+What you already have (ML app)
+- Folder: ML_Models/Linear_regression/rent_predictor/
+- Backend: Flask API + model at ML_Models/Linear_regression/rent_predictor/backend/app.py
+  - Serves the UI at / (so it opens directly)
+  - Exposes POST /predict (JSON in, JSON out)
+- Frontend: static HTML/CSS/JS in ML_Models/Linear_regression/rent_predictor/frontend/
+
+What I changed in the portfolio (mahima-s-interactive-lab)
+1) Updated the House Price Predictor project link to be configurable by environment variable:
+   - File changed: mahima-s-interactive-lab/src/data/projects.ts
+   - Added:
+     - VITE_HOUSE_PRICE_PREDICTOR_URL → used as the link for the “House Price Predictor” card
+   - Why:
+     - Your portfolio is deployed on Vercel (static React build), but Flask needs a Python host.
+     - So the portfolio should LINK OUT to the deployed Flask app, not try to run it inside Vercel.
+
+2) Documented the environment variable in the portfolio README:
+   - File changed: mahima-s-interactive-lab/README.md
+
+How the integration works (end-to-end)
+1) Deploy the Flask app (rent_predictor) to a Python-friendly host (examples: Render, Railway, Fly.io).
+   - Result: you get a public URL like https://your-house-price-predictor.onrender.com/
+
+2) Configure the portfolio to link to that URL.
+   - In Vercel Environment Variables, add:
+     - VITE_HOUSE_PRICE_PREDICTOR_URL = https://your-house-price-predictor.onrender.com/
+   - Redeploy the portfolio.
+
+3) When someone clicks “Open Project” on your portfolio:
+   - It opens the Flask app URL in a new browser tab.
+   - The Flask app itself serves the UI at / and can call its own /predict endpoint.
+
+Why this approach is correct
+- Independent app: The ML app runs by itself and opens directly in the browser.
+- Portfolio-friendly: Vercel hosts your portfolio; Flask is hosted elsewhere.
+- No CORS complexity: The portfolio is not calling the Flask API directly; it just links to the app.
+
+Quick local test
+- Run Flask app:
+  - python ML_Models/Linear_regression/rent_predictor/backend/app.py
+- Open:
+  - http://localhost:5000/
+
+If you want deeper integration later
+- Option A: Embed the Flask app in an iframe inside the portfolio (still hosted separately).
+- Option B: Rebuild the predictor UI in React and call a deployed /predict API (requires CORS + proper API hosting).
