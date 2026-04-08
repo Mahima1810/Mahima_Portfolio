@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import projectsConfig, { type Project, type ProjectsConfig } from "@/data/projects";
+import { projects as projectsConfig, type Project, type ProjectsConfig } from "@/integrations/projects";
+import { isValidProject } from "@/integrations/utils";
 
 type View =
   | { level: "categories" }
@@ -19,7 +20,7 @@ const ProjectsSection = () => {
 
       for (const subcategory of Object.keys(subcategories)) {
         const validProjects = subcategories[subcategory].filter(
-          (p) => Boolean(p.github) && Boolean(p.live),
+          (p) => isValidProject(p),
         );
 
         if (validProjects.length > 0) {
@@ -149,7 +150,10 @@ const ProjectsSection = () => {
         {/* Projects */}
         {view.level === "projects" && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects[view.category][view.subcategory].map((proj: Project, i: number) => (
+            {projects[view.category][view.subcategory].map((proj: Project, i: number) => {
+              if (!isValidProject(proj)) return null;
+
+              return (
               <div
                 key={proj.title}
                 className="glass rounded-xl p-8 flex flex-col hover:border-primary/30 hover:shadow-[0_0_30px_hsl(var(--primary)/0.08)] hover:-translate-y-1 transition-all duration-500 opacity-0 animate-fade-in"
@@ -176,7 +180,8 @@ const ProjectsSection = () => {
                   </a>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
